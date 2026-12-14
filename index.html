@@ -846,6 +846,79 @@
         .sap-copy-btn:hover { color: var(--text-main); }
         .sap-copy-btn:active { box-shadow: var(--neu-pressed); }
 
+
+        /* Botones administrativos de compatibilidad de controles */
+        .ctrl-card-actions {
+            display: flex;
+            align-items: center;
+            gap: 0.45rem;
+            margin-top: 0.95rem;
+            padding-top: 0.75rem;
+            border-top: 1px solid rgba(163, 177, 198, 0.35);
+            justify-content: flex-end;
+        }
+        .mini-icon-btn {
+            width: 32px;
+            height: 32px;
+            border-radius: 50%;
+            background: var(--bg);
+            border: none;
+            box-shadow: var(--neu-button);
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--text-light);
+            transition: all 0.2s;
+            flex-shrink: 0;
+        }
+        .mini-icon-btn:hover { color: var(--accent-dark); transform: scale(1.08); }
+        .mini-icon-btn.del:hover { color: var(--danger); }
+        .mini-icon-btn:active { box-shadow: var(--neu-pressed); transform: scale(0.94); }
+
+        .tv-card-top-actions {
+            display: flex;
+            align-items: center;
+            gap: 0.4rem;
+        }
+
+        .tv-checkbox-list {
+            max-height: 240px;
+            overflow-y: auto;
+            padding: 0.85rem;
+            border-radius: 18px;
+            background: var(--bg);
+            box-shadow: var(--neu-inset);
+            display: flex;
+            flex-direction: column;
+            gap: 0.55rem;
+        }
+        .tv-check-item {
+            display: flex;
+            align-items: center;
+            gap: 0.65rem;
+            padding: 0.55rem 0.85rem;
+            border-radius: 12px;
+            background: var(--bg);
+            box-shadow: var(--neu-button);
+            cursor: pointer;
+            font-size: 0.85rem;
+            font-weight: 600;
+            color: var(--text-main);
+        }
+        .tv-check-item input[type="checkbox"] {
+            width: 17px;
+            height: 17px;
+            accent-color: var(--accent-dark);
+            cursor: pointer;
+            box-shadow: none;
+        }
+        .tv-check-sub {
+            font-size: 0.74rem;
+            color: var(--text-light);
+            font-weight: 500;
+        }
+
         .table-sub { font-size: 0.76rem; font-weight: 500; color: var(--text-light); margin-top: 2px; }
 
         /* =========================================================
@@ -1115,7 +1188,7 @@
             <div style="text-align: center;">
                 <div class="header-stats">
                     <span class="live-dot"></span>
-                    <span>3 Controles Remotos · 56 Modelos de TV (Síragon y Soneview)</span>
+                    <span id="c-headerStatsText">3 Controles Remotos · 56 Modelos de TV (Síragon y Soneview)</span>
                 </div>
             </div>
 
@@ -1128,7 +1201,7 @@
                     <input type="text" id="c-searchInput" placeholder="Buscar por modelo de TV (ej. DA5000, 7950, SV5060), SAP (10700), control (B7000) o pulgadas...">
                     <button class="clear-input-btn" id="c-clearInputBtn" onclick="cClearAllFilters()" title="Limpiar búsqueda">✕</button>
                 </div>
-                <div class="action-btns">
+                <div class="action-btns" style="flex-wrap: wrap;">
                     <button class="btn-circle help" onclick="openTutorial('controles')" data-tooltip="Ayuda / Guía Rápida">
                         <svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round">
                             <circle cx="12" cy="12" r="10"></circle>
@@ -1149,6 +1222,27 @@
                             <polyline points="17 21 17 13 7 13 7 21"></polyline>
                             <polyline points="7 3 7 8 15 8"></polyline>
                         </svg>
+                    </button>
+                    <button class="btn-pill" onclick="cOpenControlModal()" data-tooltip="Añadir Nuevo Control Remoto" style="height: 54px; padding: 0 1.15rem; border-radius: 27px;">
+                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round">
+                            <line x1="12" y1="5" x2="12" y2="19"></line>
+                            <line x1="5" y1="12" x2="19" y2="12"></line>
+                        </svg>
+                        <span>Control</span>
+                    </button>
+                    <button class="btn-pill" onclick="cOpenTvModal()" data-tooltip="Añadir Nuevo Modelo de TV" style="height: 54px; padding: 0 1.15rem; border-radius: 27px;">
+                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round">
+                            <line x1="12" y1="5" x2="12" y2="19"></line>
+                            <line x1="5" y1="12" x2="19" y2="12"></line>
+                        </svg>
+                        <span>TV</span>
+                    </button>
+                    <button class="btn-pill" onclick="cOpenCompatModal()" data-tooltip="Modificar Compatibilidad TV ↔ Control" style="height: 54px; padding: 0 1.15rem; border-radius: 27px; color: var(--text-main);">
+                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"></path>
+                            <path d="M18.5 2.5a2.121 2.121 0 1 1 3 3L12 15l-4 1 1-4 9.5-9.5z"></path>
+                        </svg>
+                        <span>Compatibilidad</span>
                     </button>
                 </div>
             </div>
@@ -1194,6 +1288,7 @@
                                 <th>Marca</th>
                                 <th>SAP Control</th>
                                 <th>Control Remoto Compatible</th>
+                                <th style="text-align: right;">Acciones</th>
                             </tr>
                         </thead>
                         <tbody id="c-tvTableBody"></tbody>
@@ -1293,6 +1388,121 @@
         </div>
     </div>
 
+
+    <!-- =========================================================
+         MODAL CONTROLES: AGREGAR / EDITAR CONTROL REMOTO
+         ========================================================= -->
+    <div class="modal-overlay" id="c-controlModalOverlay">
+        <div class="modal" style="max-width: 540px;">
+            <h2 id="c-controlModalTitle" style="margin-bottom: 1.6rem; text-align: center;">Nuevo Control Remoto</h2>
+            <form id="c-controlForm" onsubmit="cSaveControl(event)">
+                <div class="input-group">
+                    <label>Código SAP del Control</label>
+                    <input type="text" id="c-ctrl-sap" placeholder="Ej: 12000010702" required>
+                </div>
+                <div class="input-group">
+                    <label>Nombre Oficial del Control</label>
+                    <input type="text" id="c-ctrl-nombre" placeholder="Ej: CONTROL REMOTO B9000 4K SIRAGON" required>
+                </div>
+                <div class="input-group">
+                    <label>Apodo / Descripción Corta</label>
+                    <input type="text" id="c-ctrl-apodo" placeholder="Ej: Control B9000 4K (Google TV 43&quot; a 86&quot;)" required>
+                </div>
+                <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 0.9rem;">
+                    <div class="input-group">
+                        <label>Sistema Operativo</label>
+                        <input type="text" id="c-ctrl-sistema" placeholder="Ej: GOOGLE TV" required>
+                    </div>
+                    <div class="input-group">
+                        <label>Rango de Pulgadas</label>
+                        <input type="text" id="c-ctrl-rango" placeholder="Ej: 32&quot; hasta 86&quot;" required>
+                    </div>
+                </div>
+                <div class="input-group">
+                    <label>Regla Rápida de Compatibilidad</label>
+                    <input type="text" id="c-ctrl-regla" placeholder="Ej: Sirve para Google TV series..." required>
+                </div>
+                <div style="text-align: right; margin-top: 1.8rem;">
+                    <button type="button" class="btn-rect" onclick="cCloseControlModal()">CANCELAR</button>
+                    <button type="submit" class="btn-rect save">GUARDAR</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- =========================================================
+         MODAL CONTROLES: AGREGAR / EDITAR MODELO DE TV
+         ========================================================= -->
+    <div class="modal-overlay" id="c-tvModalOverlay">
+        <div class="modal" style="max-width: 540px;">
+            <h2 id="c-tvModalTitle" style="margin-bottom: 1.6rem; text-align: center;">Nuevo Modelo de TV</h2>
+            <form id="c-tvForm" onsubmit="cSaveTv(event)">
+                <div class="input-group">
+                    <label>Modelo Completo de TV</label>
+                    <input type="text" id="c-tv-modelo" placeholder="Ej: TV-55 55QC8020 4K QLED GOOGLE TV SIRAGON" required>
+                </div>
+                <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 0.9rem;">
+                    <div class="input-group">
+                        <label>Pulgadas</label>
+                        <input type="text" id="c-tv-pulgadas" placeholder='Ej: 55"' required>
+                    </div>
+                    <div class="input-group">
+                        <label>Serie</label>
+                        <input type="text" id="c-tv-serie" placeholder="Ej: 55QC8020" required>
+                    </div>
+                </div>
+                <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 0.9rem;">
+                    <div class="input-group">
+                        <label>Marca</label>
+                        <input type="text" id="c-tv-marca" placeholder="Ej: SIRAGON o SONEVIEW" required>
+                    </div>
+                    <div class="input-group">
+                        <label>Sistema Operativo</label>
+                        <input type="text" id="c-tv-sistema" placeholder="Ej: GOOGLE TV o ANDROID TV" required>
+                    </div>
+                </div>
+                <div class="input-group">
+                    <label>Control Remoto Compatible</label>
+                    <select id="c-tv-control" required></select>
+                </div>
+                <div style="text-align: right; margin-top: 1.8rem;">
+                    <button type="button" class="btn-rect" onclick="cCloseTvModal()">CANCELAR</button>
+                    <button type="submit" class="btn-rect save">GUARDAR</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- =========================================================
+         MODAL CONTROLES: MODIFICAR COMPATIBILIDAD MASIVA / DIRECTA
+         ========================================================= -->
+    <div class="modal-overlay" id="c-compatModalOverlay">
+        <div class="modal" style="max-width: 600px;">
+            <h2 style="margin-bottom: 1.4rem; text-align: center;">Modificar Compatibilidad</h2>
+            <form id="c-compatForm" onsubmit="cSaveCompat(event)">
+                <div class="input-group">
+                    <label>1. Selecciona el Control Remoto</label>
+                    <select id="c-compat-control" onchange="cRenderCompatTvChecklist()"></select>
+                </div>
+                <div class="input-group">
+                    <label>2. Filtrar lista de TVs (opcional)</label>
+                    <input type="text" id="c-compat-filter" placeholder="Buscar modelo o marca de TV..." oninput="cRenderCompatTvChecklist()">
+                </div>
+                <div class="input-group">
+                    <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.45rem;">
+                        <label style="margin: 0;">3. Marca los Modelos de TV compatibles con este control</label>
+                        <span id="c-compat-selectedCount" style="font-size: 0.78rem; font-weight: 700; color: var(--accent-dark);">0 seleccionados</span>
+                    </div>
+                    <div class="tv-checkbox-list" id="c-compat-tvList"></div>
+                </div>
+                <div style="text-align: right; margin-top: 1.6rem;">
+                    <button type="button" class="btn-rect" onclick="cCloseCompatModal()">CANCELAR</button>
+                    <button type="submit" class="btn-rect save">GUARDAR COMPATIBILIDAD</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
     <!-- =========================================================
          MODAL TUTORIAL UNIFICADO (ADAPTADO POR SECCIÓN)
          ========================================================= -->
@@ -1323,6 +1533,7 @@
         const KEYS = {
             garantias: 'ivo_db_esp_v6',
             directorio: 'sinpel_guia_sucursales_v2',
+            controles: 'ivoo_sinpel_controles_v1',
             version: 'ivoo_sinpel_portal_build_ts',
             activeTab: 'ivoo_sinpel_active_tab',
             controlView: 'ivoo_sinpel_control_view',
@@ -1704,13 +1915,17 @@
         ];
         /* __DATA_SUCURSALES_END__ */
 
-        const CONTROLS = [
+        /* __DATA_CONTROLES_START__ */
+        let CONTROLS = [
             {"id": "ctrl_android", "codigo_sap": "12000008011", "nombre_control": "CONTROL REMOTO P/ANDROID TV SIRAGON", "apodo_facil": "Control Android TV (32\" a 86\")", "sistema": "ANDROID TV", "rango": "32\" hasta 86\"", "accent": "crimson", "regla_facil": "Sirve para cualquier TV Síragon con sistema operativo Android TV, desde 32\" hasta 86\".", "observacion_oficial": "CONTROL COMPATIBLE CON CUALQUIER TV QUE TENGA EL SISTEMA OPERATIVO ANDROID TV DESDE \"32 HASTA 86 \"", "tvs": ["TV-32 5832 HD ANDROID SIRAGON", "TV-32 5932 HD ANDROID FRAM SIRAGON", "TV-32 7832 HD ANDROID FRAM SIRAGON", "TV-43 5843 FHD ANDROID SIRAGON", "TV-43 5943 FHD ANDROID FRAM SIRAGON", "TV-50 7850 UHD ANDROID SIRAGON", "TV-50 7950 4K QLED ANDROID SIRAGON", "TV-50 8050 4K QLED ANDROID SIRAGON", "TV-58 7858 UHD ANDROID SIRAGON", "TV-58 7958 4K QLED ANDROID SIRAGON", "TV-58 8058 4K QLED ANDROID SIRAGON", "TV-65 7865 UHD ANDROID SIRAGON", "TV-65 7965 4K QLED ANDROID SIRAGON", "TV-65 8065 4K QLED ANDROID SIRAGON", "TV-75 7875 UHD ANDROID SIRAGON", "TV-75 7975 4K QLED ANDROID SIRAGON", "TV-75 8075 4K QLED ANDROID SIRAGON", "TV-86 7986 4K QLED ANDROID SIRAGON", "TV-86 8086 4K QLED ANDROID SIRAGON"]},
             {"id": "ctrl_b5000", "codigo_sap": "12000010700", "nombre_control": "CONTROL REMOTO B5000 2K SIRAGON", "apodo_facil": "Control B5000 2K (Google TV 32\" y 43\")", "sistema": "GOOGLE TV", "rango": "32\" y 43\"", "accent": "cerulean", "regla_facil": "Sirve para Google TV pequeños (32\" y 43\") de las series DA5000, DB5000 y SV5050.", "observacion_oficial": "CONTROL COMPATIBLE CON CUALQUIER TV QUE TENGA EL SISTEMA OPERATIVO GOOGLE TV DE LAS SERIES DA5000/DB5000/SV5050 DESDE \"32 HASTA 43\"", "tvs": ["TV-32 32DA5000 HD GOOGLE TV SIRAGON", "TV-43 43DA5000 FHD GOOGLE TV SIRAGON", "TV-32 32DB5000 HD GOOGLE TV SIRAGON", "TV-43 43DB5000 FHD GOOGLE TV SIRAGON", "TV-32 32SV5050 HD GOOGLE TV SONEVIEW", "TV-43 43SV5050 FHD GOOGLE TV SONEVIEW"]},
             {"id": "ctrl_b7000", "codigo_sap": "12000010701", "nombre_control": "CONTROL REMOTO B7000,B8000 4K SIRAGON", "apodo_facil": "Control B7000 / B8000 4K (Google TV 32\" a 86\")", "sistema": "GOOGLE TV", "rango": "32\" hasta 86\"", "accent": "amber", "regla_facil": "Sirve para Google TV de las series DC5000, DD5000, DD5020, QD5000, SV5060, SV5070, SV5000, series 7000 y 8000.", "observacion_oficial": "CONTROL COMPATIBLE CON CUALQUIER TV QUE TENGA EL SISTEMA OPERATIVO GOOGLE TV DE LAS SERIES DC5000/DD5000/DD5020/QD5000/ SV5060/SV5070/SV5000/DA7000/ DB7000/DC7000/DC7020/DD7000/ QA8000/QB8000/QC8000/QC8020/ QD8000 DESDE \"32 HASTA 86\"", "tvs": ["TV-32 32SV5060 HD GOOGLE TV SONEVIEW", "TV-43 43SV5060 FHD GOOGLE TV SONEVIEW", "TV-32 32SV5070 HD GOOGLE TV SONEVIEW", "TV-43 43SV5070 FHD GOOGLE TV SONEVIEW", "TV-32 32DC5000  HD GOOGLE TV SIRAGON", "TV-40 40DC5000  FHD GOOGLE TV SIRAGON", "TV-43 43DC5000  FHD GOOGLE TV SIRAGON", "TV-32 32DD5000  HD GOOGLE TV SIRAGON", "TV-40 40DD5020 FHD GOOGLE TV SIRAGON", "TV-43 43DD5020  FHD GOOGLE TV SIRAGON", "TV-32 32QD5000  HD GOOGLE TV SIRAGON", "TV-43 43QD8000  FHD GOOGLE TV SIRAGON", "TV-50 50SV5000 FHD GOOGLE TV SONEVIEW", "TV-50 50DC7000 4K DLED GOOGLE TV SIRAGON", "TV-50 50DC7020 4K DLED GOOGLE TV SIRAGON", "TV-50 50QC8000 4K QLED+ GOOGLETV SIRAGON", "TV-50 50QC8020 4K QLED GOOGLETV SIRAGON", "TV-50 50DD7000 4K DLED GOOGLE TV SIRAGON", "TV-50 50QD8000 4K QLED GOOGLE TV SIRAGON", "TV-55 55DD7000 4K DLED GOOGLE TV SIRAGON", "TV-55 55QD8000 4K QLED GOOGLE TV SIRAGON", "TV-58 58DC7000 4K DLED GOOGLETV SIRAGON", "TV-58 58DC7020 4K DLED GOOGLETV SIRAGON", "TV-58 58QC8000 4K QLED+ GOOGLETV SIRAGON", "TV-58 58QC8020 4K QLED GOOGLETV SIRAGON", "TV-65 65DC7000 4K DLED GOOGLE TV SIRAGON", "TV-65 65QC8000 4K QLED+ GOOGLETV SIRAGON", "TV-70 70DC7000 4K DLED GOOGLE TV SIRAGON", "TV-70 70DD7000 4K DLED GOOGLE TV SIRAGON", "TV-70 70QC8000 4K QLED+ GOOGLETV SIRAGON", "TV-70 70QD8000 4K QLED GOOGLETV SIRAGON"]}
         ];
 
-        const ALL_MODELS = [
+        /* __DATA_CONTROLES_END__ */
+
+        /* __DATA_MODELOS_TV_START__ */
+        let ALL_MODELS = [
             {"modelo_tv": "TV-32 5832 HD ANDROID SIRAGON", "pulgadas": "32\"", "serie": "5832", "marca": "SIRAGON", "sistema": "ANDROID TV", "codigo_sap": "12000008011", "nombre_control": "CONTROL REMOTO P/ANDROID TV SIRAGON", "apodo_facil": "Control Android TV (32\" a 86\")", "regla_facil": "Sirve para cualquier TV Síragon con sistema operativo Android TV, desde 32\" hasta 86\".", "observacion_oficial": "CONTROL COMPATIBLE CON CUALQUIER TV QUE TENGA EL SISTEMA OPERATIVO ANDROID TV DESDE \"32 HASTA 86 \"", "accent": "crimson", "control_id": "ctrl_android"},
             {"modelo_tv": "TV-32 5932 HD ANDROID FRAM SIRAGON", "pulgadas": "32\"", "serie": "5932", "marca": "SIRAGON", "sistema": "ANDROID TV", "codigo_sap": "12000008011", "nombre_control": "CONTROL REMOTO P/ANDROID TV SIRAGON", "apodo_facil": "Control Android TV (32\" a 86\")", "regla_facil": "Sirve para cualquier TV Síragon con sistema operativo Android TV, desde 32\" hasta 86\".", "observacion_oficial": "CONTROL COMPATIBLE CON CUALQUIER TV QUE TENGA EL SISTEMA OPERATIVO ANDROID TV DESDE \"32 HASTA 86 \"", "accent": "crimson", "control_id": "ctrl_android"},
             {"modelo_tv": "TV-32 7832 HD ANDROID FRAM SIRAGON", "pulgadas": "32\"", "serie": "7832", "marca": "SIRAGON", "sistema": "ANDROID TV", "codigo_sap": "12000008011", "nombre_control": "CONTROL REMOTO P/ANDROID TV SIRAGON", "apodo_facil": "Control Android TV (32\" a 86\")", "regla_facil": "Sirve para cualquier TV Síragon con sistema operativo Android TV, desde 32\" hasta 86\".", "observacion_oficial": "CONTROL COMPATIBLE CON CUALQUIER TV QUE TENGA EL SISTEMA OPERATIVO ANDROID TV DESDE \"32 HASTA 86 \"", "accent": "crimson", "control_id": "ctrl_android"},
@@ -1768,6 +1983,8 @@
             {"modelo_tv": "TV-70 70QC8000 4K QLED+ GOOGLETV SIRAGON", "pulgadas": "70\"", "serie": "70QC8000", "marca": "SIRAGON", "sistema": "GOOGLE TV", "codigo_sap": "12000010701", "nombre_control": "CONTROL REMOTO B7000,B8000 4K SIRAGON", "apodo_facil": "Control B7000 / B8000 4K (Google TV 32\" a 86\")", "regla_facil": "Sirve para Google TV de las series DC5000, DD5000, DD5020, QD5000, SV5060, SV5070, SV5000, series 7000 y 8000.", "observacion_oficial": "CONTROL COMPATIBLE CON CUALQUIER TV QUE TENGA EL SISTEMA OPERATIVO GOOGLE TV DE LAS SERIES DC5000/DD5000/DD5020/QD5000/ SV5060/SV5070/SV5000/DA7000/ DB7000/DC7000/DC7020/DD7000/ QA8000/QB8000/QC8000/QC8020/ QD8000 DESDE \"32 HASTA 86\"", "accent": "amber", "control_id": "ctrl_b7000"},
             {"modelo_tv": "TV-70 70QD8000 4K QLED GOOGLETV SIRAGON", "pulgadas": "70\"", "serie": "70QD8000", "marca": "SIRAGON", "sistema": "GOOGLE TV", "codigo_sap": "12000010701", "nombre_control": "CONTROL REMOTO B7000,B8000 4K SIRAGON", "apodo_facil": "Control B7000 / B8000 4K (Google TV 32\" a 86\")", "regla_facil": "Sirve para Google TV de las series DC5000, DD5000, DD5020, QD5000, SV5060, SV5070, SV5000, series 7000 y 8000.", "observacion_oficial": "CONTROL COMPATIBLE CON CUALQUIER TV QUE TENGA EL SISTEMA OPERATIVO GOOGLE TV DE LAS SERIES DC5000/DD5000/DD5020/QD5000/ SV5060/SV5070/SV5000/DA7000/ DB7000/DC7000/DC7020/DD7000/ QA8000/QB8000/QC8000/QC8020/ QD8000 DESDE \"32 HASTA 86\"", "accent": "amber", "control_id": "ctrl_b7000"}
         ];
+
+        /* __DATA_MODELOS_TV_END__ */
 
         /* =========================================================
            MÓDULO 1: TIEMPOS DE GARANTÍA
@@ -2334,6 +2551,9 @@
         let cSelectedControlSap = '';
         let cActiveQuickChip = '';
         let cViewMode = 'cards';
+        let cEditingControlId = null;
+        let cEditingTvIndex = null;
+        let cCompatDraftSet = new Set();
 
         const cSearchInput = document.getElementById('c-searchInput');
         const cClearInputBtn = document.getElementById('c-clearInputBtn');
@@ -2343,6 +2563,34 @@
         const cTvTableBody = document.getElementById('c-tvTableBody');
         const cResultsCount = document.getElementById('c-resultsCount');
         const cEmptyState = document.getElementById('c-emptyState');
+
+        function cSaveToStorage() {
+            cSyncControlTvsArrays();
+            localStorage.setItem(KEYS.controles, JSON.stringify({
+                controls: CONTROLS,
+                models: ALL_MODELS
+            }));
+        }
+
+        function cSyncControlTvsArrays() {
+            CONTROLS.forEach(ctrl => {
+                ctrl.tvs = ALL_MODELS
+                    .filter(m => m.control_id === ctrl.id || m.codigo_sap === ctrl.codigo_sap)
+                    .map(m => m.modelo_tv);
+            });
+            ALL_MODELS.forEach(m => {
+                const ctrl = CONTROLS.find(c => c.id === m.control_id) || CONTROLS.find(c => c.codigo_sap === m.codigo_sap);
+                if (ctrl) {
+                    m.control_id = ctrl.id;
+                    m.codigo_sap = ctrl.codigo_sap;
+                    m.nombre_control = ctrl.nombre_control;
+                    m.apodo_facil = ctrl.apodo_facil;
+                    m.regla_facil = ctrl.regla_facil;
+                    m.observacion_oficial = ctrl.observacion_oficial || ctrl.regla_facil;
+                    m.accent = ctrl.accent || 'cerulean';
+                }
+            });
+        }
 
         function cCopySap(e, sap) {
             e.stopPropagation();
@@ -2421,6 +2669,23 @@
                         </div>
                         <div class="ctrl-title">${esc(ctrl.nombre_control)}</div>
                         <div class="ctrl-rule">${esc(ctrl.regla_facil)}</div>
+                        <div class="ctrl-card-actions" onclick="event.stopPropagation()">
+                            <button type="button" class="btn-pill mini" onclick="cOpenCompatModal('${esc(ctrl.id)}')" title="Asignar o quitar TVs compatibles">
+                                🔗 TVs Compatibles
+                            </button>
+                            <button type="button" class="mini-icon-btn" onclick="cEditControl('${esc(ctrl.id)}')" title="Editar Control">
+                                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                                    <path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"></path>
+                                    <path d="M18.5 2.5a2.121 2.121 0 1 1 3 3L12 15l-4 1 1-4 9.5-9.5z"></path>
+                                </svg>
+                            </button>
+                            <button type="button" class="mini-icon-btn del" onclick="cDeleteControl('${esc(ctrl.id)}')" title="Eliminar Control">
+                                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                                    <polyline points="3 6 5 6 21 6"></polyline>
+                                    <path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"></path>
+                                </svg>
+                            </button>
+                        </div>
                     </div>
                 `;
             }).join('');
@@ -2441,13 +2706,30 @@
             cEmptyState.style.display = 'none';
 
             cTvCardsView.innerHTML = rows.map(row => {
+                const realIdx = ALL_MODELS.indexOf(row);
                 const brandClass = row.marca === 'SONEVIEW' ? 'brand-soneview' : '';
                 return `
                     <div class="tv-item-card">
                         <div>
                             <div class="tv-badges-row">
-                                <span class="neu-badge">${esc(row.pulgadas)}</span>
-                                <span class="neu-badge ${brandClass}">${esc(row.marca)}</span>
+                                <div style="display: flex; gap: 0.45rem; flex-wrap: wrap;">
+                                    <span class="neu-badge">${esc(row.pulgadas)}</span>
+                                    <span class="neu-badge ${brandClass}">${esc(row.marca)}</span>
+                                </div>
+                                <div class="tv-card-top-actions">
+                                    <button type="button" class="mini-icon-btn" onclick="cEditTv(${realIdx})" title="Editar TV / Cambiar Control Compatible">
+                                        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                                            <path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"></path>
+                                            <path d="M18.5 2.5a2.121 2.121 0 1 1 3 3L12 15l-4 1 1-4 9.5-9.5z"></path>
+                                        </svg>
+                                    </button>
+                                    <button type="button" class="mini-icon-btn del" onclick="cDeleteTv(${realIdx})" title="Eliminar Modelo de TV">
+                                        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                                            <polyline points="3 6 5 6 21 6"></polyline>
+                                            <path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"></path>
+                                        </svg>
+                                    </button>
+                                </div>
                             </div>
                             <div class="tv-model-name">${esc(row.modelo_tv)}</div>
                             <div class="tv-model-meta">Serie: ${esc(row.serie)} · ${esc(row.sistema)}</div>
@@ -2463,6 +2745,7 @@
             }).join('');
 
             cTvTableBody.innerHTML = rows.map(row => {
+                const realIdx = ALL_MODELS.indexOf(row);
                 const brandClass = row.marca === 'SONEVIEW' ? 'brand-soneview' : '';
                 return `
                     <tr>
@@ -2481,16 +2764,384 @@
                             <div style="font-weight: 700; color: var(--text-main);">${esc(row.nombre_control)}</div>
                             <div class="table-sub">${esc(row.apodo_facil)}</div>
                         </td>
+                        <td style="text-align: right; white-space: nowrap;">
+                            <button type="button" class="mini-icon-btn" onclick="cEditTv(${realIdx})" title="Editar TV / Compatibilidad" style="margin-right: 4px;">
+                                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                                    <path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"></path>
+                                    <path d="M18.5 2.5a2.121 2.121 0 1 1 3 3L12 15l-4 1 1-4 9.5-9.5z"></path>
+                                </svg>
+                            </button>
+                            <button type="button" class="mini-icon-btn del" onclick="cDeleteTv(${realIdx})" title="Eliminar Modelo de TV">
+                                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                                    <polyline points="3 6 5 6 21 6"></polyline>
+                                    <path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"></path>
+                                </svg>
+                            </button>
+                        </td>
                     </tr>
                 `;
             }).join('');
         }
 
         function cRender() {
+            cSyncControlTvsArrays();
             document.getElementById('pill-controles').textContent = ALL_MODELS.length;
+            const marcasUnicas = [...new Set(ALL_MODELS.map(m => m.marca).filter(Boolean))];
+            const marcasText = marcasUnicas.length > 0 ? ` (${marcasUnicas.join(', ')})` : '';
+            const statsEl = document.getElementById('c-headerStatsText');
+            if (statsEl) {
+                statsEl.textContent = `${CONTROLS.length} Controles Remotos · ${ALL_MODELS.length} Modelos de TV${marcasText}`;
+            }
             const rows = cGetFilteredRows();
             cRenderMatchedControls(rows);
             cRenderResults(rows);
+        }
+
+        /* --- CRUD CONTROLES REMOTOS --- */
+        function cOpenControlModal() {
+            const p = prompt('Ingrese contraseña administrativa:');
+            if (p !== PASS) {
+                if (p !== null) alert('Acceso Denegado.');
+                return;
+            }
+            cEditingControlId = null;
+            document.getElementById('c-controlModalTitle').textContent = 'Nuevo Control Remoto';
+            document.getElementById('c-controlForm').reset();
+            document.getElementById('c-controlModalOverlay').classList.add('active');
+        }
+
+        function cEditControl(ctrlId) {
+            const ctrl = CONTROLS.find(c => c.id === ctrlId);
+            if (!ctrl) return;
+            const p = prompt(`Para editar el control "${ctrl.nombre_control}", ingrese contraseña:`);
+            if (p !== PASS) {
+                if (p !== null) alert('Contraseña incorrecta.');
+                return;
+            }
+            cEditingControlId = ctrlId;
+            document.getElementById('c-controlModalTitle').textContent = 'Editar Control Remoto';
+            document.getElementById('c-ctrl-sap').value = ctrl.codigo_sap || '';
+            document.getElementById('c-ctrl-nombre').value = ctrl.nombre_control || '';
+            document.getElementById('c-ctrl-apodo').value = ctrl.apodo_facil || '';
+            document.getElementById('c-ctrl-sistema').value = ctrl.sistema || '';
+            document.getElementById('c-ctrl-rango').value = ctrl.rango || '';
+            document.getElementById('c-ctrl-regla').value = ctrl.regla_facil || '';
+            document.getElementById('c-controlModalOverlay').classList.add('active');
+        }
+
+        function cCloseControlModal() {
+            document.getElementById('c-controlModalOverlay').classList.remove('active');
+            cEditingControlId = null;
+        }
+
+        function cSaveControl(e) {
+            e.preventDefault();
+            const sap = document.getElementById('c-ctrl-sap').value.trim();
+            const nombre = document.getElementById('c-ctrl-nombre').value.trim().toUpperCase();
+            const apodo = document.getElementById('c-ctrl-apodo').value.trim();
+            const sistema = document.getElementById('c-ctrl-sistema').value.trim().toUpperCase();
+            const rango = document.getElementById('c-ctrl-rango').value.trim();
+            const regla = document.getElementById('c-ctrl-regla').value.trim();
+
+            if (cEditingControlId) {
+                const ctrl = CONTROLS.find(c => c.id === cEditingControlId);
+                if (ctrl) {
+                    if (cSelectedControlSap === ctrl.codigo_sap) {
+                        cSelectedControlSap = sap;
+                    }
+                    ctrl.codigo_sap = sap;
+                    ctrl.nombre_control = nombre;
+                    ctrl.apodo_facil = apodo;
+                    ctrl.sistema = sistema;
+                    ctrl.rango = rango;
+                    ctrl.regla_facil = regla;
+                    ctrl.observacion_oficial = regla;
+                }
+                cSaveToStorage();
+                cCloseControlModal();
+                cRender();
+                showToast('Control remoto actualizado con éxito');
+            } else {
+                const newId = 'ctrl_' + Date.now();
+                CONTROLS.push({
+                    id: newId,
+                    codigo_sap: sap,
+                    nombre_control: nombre,
+                    apodo_facil: apodo,
+                    sistema: sistema,
+                    rango: rango,
+                    accent: 'cerulean',
+                    regla_facil: regla,
+                    observacion_oficial: regla,
+                    tvs: []
+                });
+                cSaveToStorage();
+                cCloseControlModal();
+                cRender();
+                showToast('Nuevo control remoto agregado');
+            }
+        }
+
+        function cDeleteControl(ctrlId) {
+            const ctrl = CONTROLS.find(c => c.id === ctrlId);
+            if (!ctrl) return;
+            const p = prompt(`Para eliminar el control "${ctrl.nombre_control}", ingrese contraseña:`);
+            if (p !== PASS) {
+                if (p !== null) alert('Contraseña incorrecta.');
+                return;
+            }
+            const assignedCount = ALL_MODELS.filter(m => m.control_id === ctrl.id || m.codigo_sap === ctrl.codigo_sap).length;
+            const warnMsg = assignedCount > 0
+                ? `Este control tiene ${assignedCount} modelo(s) de TV asignados (quedarán como "Sin control asignado" hasta reasignarlos).
+
+¿Desea eliminar "${ctrl.nombre_control}"?`
+                : `¿Está seguro de eliminar permanentemente el control "${ctrl.nombre_control}"?`;
+            if (!confirm(warnMsg)) return;
+
+            CONTROLS = CONTROLS.filter(c => c.id !== ctrlId);
+            if (cSelectedControlSap === ctrl.codigo_sap) {
+                cSelectedControlSap = '';
+            }
+            ALL_MODELS.forEach(m => {
+                if (m.control_id === ctrlId || m.codigo_sap === ctrl.codigo_sap) {
+                    m.control_id = '';
+                    m.codigo_sap = 'SIN-ASIGNAR';
+                    m.nombre_control = 'SIN CONTROL ASIGNADO';
+                    m.apodo_facil = 'Sin control asignado';
+                    m.regla_facil = 'Asigne un control remoto compatible desde Modificar Compatibilidad.';
+                }
+            });
+            cSaveToStorage();
+            cRender();
+            showToast('Control remoto eliminado');
+        }
+
+        /* --- CRUD MODELOS DE TV --- */
+        function cPopulateControlSelect(selectId, selectedIdOrSap = '') {
+            const sel = document.getElementById(selectId);
+            sel.innerHTML = CONTROLS.map(c => `
+                <option value="${esc(c.id)}" ${(c.id === selectedIdOrSap || c.codigo_sap === selectedIdOrSap) ? 'selected' : ''}>
+                    ${esc(c.nombre_control)} (SAP ${esc(c.codigo_sap)})
+                </option>
+            `).join('');
+        }
+
+        function cOpenTvModal() {
+            if (CONTROLS.length === 0) {
+                return alert('Primero debe registrar al menos un control remoto.');
+            }
+            const p = prompt('Ingrese contraseña administrativa:');
+            if (p !== PASS) {
+                if (p !== null) alert('Acceso Denegado.');
+                return;
+            }
+            cEditingTvIndex = null;
+            document.getElementById('c-tvModalTitle').textContent = 'Nuevo Modelo de TV';
+            document.getElementById('c-tvForm').reset();
+            cPopulateControlSelect('c-tv-control', cSelectedControlSap || CONTROLS[0].id);
+            document.getElementById('c-tvModalOverlay').classList.add('active');
+        }
+
+        function cEditTv(idx) {
+            const tv = ALL_MODELS[idx];
+            if (!tv) return;
+            const p = prompt(`Para editar el modelo "${tv.modelo_tv}", ingrese contraseña:`);
+            if (p !== PASS) {
+                if (p !== null) alert('Contraseña incorrecta.');
+                return;
+            }
+            cEditingTvIndex = idx;
+            document.getElementById('c-tvModalTitle').textContent = 'Editar Modelo de TV y Compatibilidad';
+            document.getElementById('c-tv-modelo').value = tv.modelo_tv || '';
+            document.getElementById('c-tv-pulgadas').value = tv.pulgadas || '';
+            document.getElementById('c-tv-serie').value = tv.serie || '';
+            document.getElementById('c-tv-marca').value = tv.marca || '';
+            document.getElementById('c-tv-sistema').value = tv.sistema || '';
+            cPopulateControlSelect('c-tv-control', tv.control_id || tv.codigo_sap);
+            document.getElementById('c-tvModalOverlay').classList.add('active');
+        }
+
+        function cCloseTvModal() {
+            document.getElementById('c-tvModalOverlay').classList.remove('active');
+            cEditingTvIndex = null;
+        }
+
+        function cSaveTv(e) {
+            e.preventDefault();
+            const modelo = document.getElementById('c-tv-modelo').value.trim().toUpperCase();
+            let pulgadas = document.getElementById('c-tv-pulgadas').value.trim();
+            if (pulgadas && !pulgadas.endsWith('"')) pulgadas += '"';
+            const serie = document.getElementById('c-tv-serie').value.trim().toUpperCase();
+            const marca = document.getElementById('c-tv-marca').value.trim().toUpperCase();
+            const sistema = document.getElementById('c-tv-sistema').value.trim().toUpperCase();
+            const controlId = document.getElementById('c-tv-control').value;
+            const ctrl = CONTROLS.find(c => c.id === controlId) || CONTROLS[0];
+
+            const tvObj = {
+                modelo_tv: modelo,
+                pulgadas: pulgadas,
+                serie: serie,
+                marca: marca,
+                sistema: sistema,
+                codigo_sap: ctrl ? ctrl.codigo_sap : 'SIN-ASIGNAR',
+                nombre_control: ctrl ? ctrl.nombre_control : 'SIN CONTROL ASIGNADO',
+                apodo_facil: ctrl ? ctrl.apodo_facil : 'Sin control asignado',
+                regla_facil: ctrl ? ctrl.regla_facil : '',
+                observacion_oficial: ctrl ? (ctrl.observacion_oficial || ctrl.regla_facil) : '',
+                accent: ctrl ? (ctrl.accent || 'cerulean') : 'cerulean',
+                control_id: ctrl ? ctrl.id : ''
+            };
+
+            if (cEditingTvIndex !== null && ALL_MODELS[cEditingTvIndex]) {
+                ALL_MODELS[cEditingTvIndex] = tvObj;
+                showToast('Modelo de TV actualizado con éxito');
+            } else {
+                ALL_MODELS.unshift(tvObj);
+                showToast('Nuevo modelo de TV agregado');
+            }
+
+            cSaveToStorage();
+            cCloseTvModal();
+            cRender();
+        }
+
+        function cDeleteTv(idx) {
+            const tv = ALL_MODELS[idx];
+            if (!tv) return;
+            const p = prompt(`Para eliminar el televisor "${tv.modelo_tv}", ingrese contraseña:`);
+            if (p !== PASS) {
+                if (p !== null) alert('Contraseña incorrecta.');
+                return;
+            }
+            if (!confirm(`¿Está seguro de eliminar permanentemente "${tv.modelo_tv}"?`)) return;
+            ALL_MODELS.splice(idx, 1);
+            cSaveToStorage();
+            cRender();
+            showToast('Modelo de TV eliminado');
+        }
+
+        /* --- MODIFICAR COMPATIBILIDAD POR CONTROL --- */
+        function cOpenCompatModal(preselectedCtrlId = '') {
+            if (CONTROLS.length === 0) {
+                return alert('No hay controles remotos registrados.');
+            }
+            const p = prompt('Ingrese contraseña administrativa para modificar compatibilidad:');
+            if (p !== PASS) {
+                if (p !== null) alert('Acceso Denegado.');
+                return;
+            }
+            const targetCtrl = CONTROLS.find(c => c.id === preselectedCtrlId)
+                || CONTROLS.find(c => c.codigo_sap === cSelectedControlSap)
+                || CONTROLS[0];
+
+            cPopulateControlSelect('c-compat-control', targetCtrl.id);
+            document.getElementById('c-compat-filter').value = '';
+            cLoadCompatDraftForSelectedControl();
+            document.getElementById('c-compatModalOverlay').classList.add('active');
+        }
+
+        function cLoadCompatDraftForSelectedControl() {
+            const ctrlId = document.getElementById('c-compat-control').value;
+            const ctrl = CONTROLS.find(c => c.id === ctrlId);
+            cCompatDraftSet = new Set();
+            ALL_MODELS.forEach((m, idx) => {
+                if (ctrl && (m.control_id === ctrl.id || m.codigo_sap === ctrl.codigo_sap)) {
+                    cCompatDraftSet.add(idx);
+                }
+            });
+            cRenderCompatTvChecklist(true);
+        }
+
+        function cRenderCompatTvChecklist(reloadDraft = false) {
+            if (reloadDraft === undefined) {
+                // Called from select onchange vs filter input
+            }
+            const ctrlId = document.getElementById('c-compat-control').value;
+            const ctrl = CONTROLS.find(c => c.id === ctrlId);
+            if (!cRenderCompatTvChecklist._lastCtrlId || cRenderCompatTvChecklist._lastCtrlId !== ctrlId) {
+                cRenderCompatTvChecklist._lastCtrlId = ctrlId;
+                cCompatDraftSet = new Set();
+                ALL_MODELS.forEach((m, idx) => {
+                    if (ctrl && (m.control_id === ctrl.id || m.codigo_sap === ctrl.codigo_sap)) {
+                        cCompatDraftSet.add(idx);
+                    }
+                });
+            }
+
+            const filterText = document.getElementById('c-compat-filter').value.trim().toLowerCase();
+            const listEl = document.getElementById('c-compat-tvList');
+            document.getElementById('c-compat-selectedCount').textContent = `${cCompatDraftSet.size} seleccionados`;
+
+            const items = ALL_MODELS.map((m, idx) => ({ m, idx })).filter(({ m }) => {
+                if (!filterText) return true;
+                return m.modelo_tv.toLowerCase().includes(filterText)
+                    || m.marca.toLowerCase().includes(filterText)
+                    || m.serie.toLowerCase().includes(filterText)
+                    || m.pulgadas.toLowerCase().includes(filterText);
+            });
+
+            if (items.length === 0) {
+                listEl.innerHTML = '<div style="text-align:center; padding: 1rem; color: var(--text-light); font-size: 0.85rem;">No hay televisores que coincidan con el filtro.</div>';
+                return;
+            }
+
+            listEl.innerHTML = items.map(({ m, idx }) => {
+                const checked = cCompatDraftSet.has(idx);
+                return `
+                    <label class="tv-check-item">
+                        <input type="checkbox" ${checked ? 'checked' : ''} onchange="cToggleCompatTv(${idx}, this.checked)">
+                        <div style="flex: 1;">
+                            <div>${esc(m.modelo_tv)}</div>
+                            <div class="tv-check-sub">${esc(m.marca)} · ${esc(m.pulgadas)} · Actual: ${esc(m.apodo_facil)}</div>
+                        </div>
+                    </label>
+                `;
+            }).join('');
+        }
+
+        function cToggleCompatTv(idx, isChecked) {
+            if (isChecked) {
+                cCompatDraftSet.add(idx);
+            } else {
+                cCompatDraftSet.delete(idx);
+            }
+            document.getElementById('c-compat-selectedCount').textContent = `${cCompatDraftSet.size} seleccionados`;
+        }
+
+        function cCloseCompatModal() {
+            document.getElementById('c-compatModalOverlay').classList.remove('active');
+            cRenderCompatTvChecklist._lastCtrlId = null;
+        }
+
+        function cSaveCompat(e) {
+            e.preventDefault();
+            const ctrlId = document.getElementById('c-compat-control').value;
+            const ctrl = CONTROLS.find(c => c.id === ctrlId);
+            if (!ctrl) return;
+
+            ALL_MODELS.forEach((m, idx) => {
+                if (cCompatDraftSet.has(idx)) {
+                    m.control_id = ctrl.id;
+                    m.codigo_sap = ctrl.codigo_sap;
+                    m.nombre_control = ctrl.nombre_control;
+                    m.apodo_facil = ctrl.apodo_facil;
+                    m.regla_facil = ctrl.regla_facil;
+                    m.observacion_oficial = ctrl.observacion_oficial || ctrl.regla_facil;
+                    m.accent = ctrl.accent || 'cerulean';
+                } else if (m.control_id === ctrl.id || m.codigo_sap === ctrl.codigo_sap) {
+                    // Was assigned to this control, now unchecked
+                    m.control_id = '';
+                    m.codigo_sap = 'SIN-ASIGNAR';
+                    m.nombre_control = 'SIN CONTROL ASIGNADO';
+                    m.apodo_facil = 'Sin control asignado';
+                    m.regla_facil = 'Asigne un control remoto compatible.';
+                }
+            });
+
+            cSaveToStorage();
+            cCloseCompatModal();
+            cRender();
+            showToast(`Compatibilidad actualizada para ${ctrl.nombre_control}`);
         }
 
         function cExportToExcel() {
@@ -2538,8 +3189,11 @@
             const newBuildTs = Date.now();
             const currentHtml = '<!DOCTYPE html>\n' + document.documentElement.outerHTML;
 
+            cSyncControlTvsArrays();
             const garantiasData = JSON.stringify({ general: gDb, propias: gPropias }, null, 2);
             const sucursalesData = JSON.stringify(dDb, null, 2);
+            const controlesData = JSON.stringify(CONTROLS, null, 2);
+            const modelosTvData = JSON.stringify(ALL_MODELS, null, 2);
 
             let newFileContent = currentHtml
                 .replace(
@@ -2553,6 +3207,14 @@
                 .replace(
                     /\/\* __DATA_SUCURSALES_START__ \*\/[\s\S]*?\/\* __DATA_SUCURSALES_END__ \*\//,
                     () => `/* __DATA_SUCURSALES_START__ */\n        const SUCURSALES_RAW = ${sucursalesData};\n        /* __DATA_SUCURSALES_END__ */`
+                )
+                .replace(
+                    /\/\* __DATA_CONTROLES_START__ \*\/[\s\S]*?\/\* __DATA_CONTROLES_END__ \*\//,
+                    () => `/* __DATA_CONTROLES_START__ */\n        let CONTROLS = ${controlesData};\n        /* __DATA_CONTROLES_END__ */`
+                )
+                .replace(
+                    /\/\* __DATA_MODELOS_TV_START__ \*\/[\s\S]*?\/\* __DATA_MODELOS_TV_END__ \*\//,
+                    () => `/* __DATA_MODELOS_TV_START__ */\n        let ALL_MODELS = ${modelosTvData};\n        /* __DATA_MODELOS_TV_END__ */`
                 );
 
             const today = new Date();
@@ -2710,6 +3372,18 @@
             dApplyFilters();
 
             // 3. Compatibilidad de Controles
+            const savedC = localStorage.getItem(KEYS.controles);
+            if (savedC && !fileIsNewer) {
+                try {
+                    const parsedC = JSON.parse(savedC);
+                    if (Array.isArray(parsedC.controls) && Array.isArray(parsedC.models)) {
+                        CONTROLS = parsedC.controls;
+                        ALL_MODELS = parsedC.models;
+                    }
+                } catch (e) {}
+            } else {
+                localStorage.setItem(KEYS.controles, JSON.stringify({ controls: CONTROLS, models: ALL_MODELS }));
+            }
             const savedView = localStorage.getItem(KEYS.controlView);
             if (savedView === 'table' || savedView === 'cards') {
                 cSetViewMode(savedView);
